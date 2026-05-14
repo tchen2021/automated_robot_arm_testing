@@ -1,0 +1,49 @@
+elapsed_time_s,wall_time,test_id,attempt,state,x,y,target_x,target_y,message
+0.0,2026-04-21T01:16:55,PLAN_START,0,idle,0.0,0.0,0.0,0.0,Test plan started.
+0.0,2026-04-21T01:16:55,TP1,1,moving,0.0,0.0,2.0,3.0,Starting movement to target.
+0.25,2026-04-21T01:16:55,TP1,1,moving,0.13,0.2,2.0,3.0,Moving along interpolated path.
+0.502,2026-04-21T01:16:55,TP1,1,moving,0.27,0.4,2.0,3.0,Moving along interpolated path.
+0.752,2026-04-21T01:16:55,TP1,1,moving,0.4,0.6,2.0,3.0,Moving along interpolated path.
+1.004,2026-04-21T01:16:56,TP1,1,moving,0.53,0.8,2.0,3.0,Moving along interpolated path.
+1.255,2026-04-21T01:16:56,TP1,1,moving,0.67,1.0,2.0,3.0,Moving along interpolated path.
+1.506,2026-04-21T01:16:56,TP1,1,moving,0.8,1.2,2.0,3.0,Moving along interpolated path.
+1.757,2026-04-21T01:16:56,TP1,1,moving,0.93,1.4,2.0,3.0,Moving along interpolated path.
+2.009,2026-04-21T01:16:57,TP1,1,moving,1.07,1.6,2.0,3.0,Moving along interpolated path.
+2.26,2026-04-21T01:16:57,TP1,1,moving,1.2,1.8,2.0,3.0,Moving along interpolated path.
+2.511,2026-04-21T01:16:57,TP1,1,moving,1.33,2.0,2.0,3.0,Moving along interpolated path.
+2.763,2026-04-21T01:16:57,TP1,1,moving,1.47,2.2,2.0,3.0,Moving along interpolated path.
+3.014,2026-04-21T01:16:58,TP1,1,moving,1.6,2.4,2.0,3.0,Moving along interpolated path.
+3.265,2026-04-21T01:16:58,TP1,1,moving,1.73,2.6,2.0,3.0,Moving along interpolated path.
+3.516,2026-04-21T01:16:58,TP1,1,moving,1.87,2.8,2.0,3.0,Moving along interpolated path.
+3.768,2026-04-21T01:16:58,TP1,1,moving,2.0,3.0,2.0,3.0,Moving along interpolated path.
+3.768,2026-04-21T01:16:58,TP1,1,testing,2.0,3.0,2.0,3.0,Performing action 'probe'.
+3.769,2026-04-21T01:16:58,TP1,1,complete,2.0,3.0,2.0,3.0,Test failed: measurement=1.152 out of range
+3.769,2026-04-21T01:16:58,TP1,1,retrying,2.0,3.0,2.0,3.0,Retrying after test failure.
+3.769,2026-04-21T01:16:58,TP1,2,testing,2.0,3.0,2.0,3.0,Performing action 'probe'.
+3.769,2026-04-21T01:16:58,TP1,2,complete,2.0,3.0,2.0,3.0,Test passed with measurement=1.132
+3.769,2026-04-21T01:16:58,TP2,1,moving,2.0,3.0,6.5,1.5,Starting movement to target.
+4.02,2026-04-21T01:16:59,TP2,1,moving,2.3,2.9,6.5,1.5,Moving along interpolated path.
+4.271,2026-04-21T01:16:59,TP2,1,moving,2.6,2.8,6.5,1.5,Moving along interpolated path.
+4.523,2026-04-21T01:16:59,TP2,1,moving,2.9,2.7,6.5,1.5,Moving along interpolated path.
+4.774,2026-04-21T01:16:59,TP2,1,moving,3.2,2.6,6.5,1.5,Moving along interpolated path.
+5.026,2026-04-21T01:17:00,TP2,1,moving,3.5,2.5,6.5,1.5,Moving along interpolated path.
+5.277,2026-04-21T01:17:00,TP2,1,moving,3.8,2.4,6.5,1.5,Moving along interpolated path.
+5.528,2026-04-21T01:17:00,TP2,1,moving,4.1,2.3,6.5,1.5,Moving along interpolated path.
+5.779,2026-04-21T01:17:00,TP2,1,moving,4.4,2.2,6.5,1.5,Moving along interpolated path.
+6.029,2026-04-21T01:17:01,TP2,1,moving,4.7,2.1,6.5,1.5,Moving along interpolated path.
+6.28,2026-04-21T01:17:01,TP2,1,moving,5.0,2.0,6.5,1.5,Moving along interpolated path.
+6.531,2026-04-21T01:17:01,TP2,1,moving,5.3,1.9,6.5,1.5,Moving along interpolated path.
+6.783,2026-04-21T01:17:01,TP2,1,moving,5.6,1.8,6.5,1.5,Moving along interpolated path.
+7.034,2026-04-21T01:17:02,TP2,1,moving,5.9,1.7,6.5,1.5,Moving along interpolated path.
+7.285,2026-04-21T01:17:02,TP2,1,moving,6.2,1.6,6.5,1.5,Moving along interpolated path.
+7.537,2026-04-21T01:17:02,TP2,1,moving,6.5,1.5,6.5,1.5,Moving along interpolated path.
+7.537,2026-04-21T01:17:02,TP2,1,testing,6.5,1.5,6.5,1.5,Performing action 'probe'.
+7.537,2026-04-21T01:17:02,TP2,1,complete,6.5,1.5,6.5,1.5,Transient test failure: sensor read error.
+7.537,2026-04-21T01:17:02,TP2,1,retrying,6.5,1.5,6.5,1.5,Retrying after test failure.
+7.537,2026-04-21T01:17:02,TP2,2,testing,6.5,1.5,6.5,1.5,Performing action 'probe'.
+7.537,2026-04-21T01:17:02,TP2,2,complete,6.5,1.5,6.5,1.5,Test passed with measurement=1.076
+7.538,2026-04-21T01:17:02,TP3,1,moving,6.5,1.5,8.5,8.5,Starting movement to target.
+7.538,2026-04-21T01:17:02,TP3,1,error,6.5,1.5,8.5,8.5,Target is outside reachable workspace.
+7.538,2026-04-21T01:17:02,TP4,1,moving,6.5,1.5,4.0,7.0,Starting movement to target.
+7.538,2026-04-21T01:17:02,TP4,1,error,6.5,1.5,4.0,7.0,Target is outside reachable workspace.
+7.538,2026-04-21T01:17:02,PLAN_END,0,complete,6.5,1.5,6.5,1.5,Test plan finished.

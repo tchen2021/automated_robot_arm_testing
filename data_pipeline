@@ -1,0 +1,123 @@
+@startuml
+title Automated Robotic Arm Testing System - Data Flow Overview
+
+start
+
+:Read test_points.json;
+note right
+Input test plan:
+- test_id
+- position
+- action
+- max_retries
+end note
+
+:main.py loads test points;
+:main.py creates RobotArm;
+:main.py creates ResultLogger;
+:main.py creates TelemetryLogger;
+:main.py creates TestRunner;
+
+:main.py calls run_test_plan(test_points);
+
+:Log PLAN_START to telemetry.csv;
+
+while (More test points?) is (yes)
+
+  :Extract one test point;
+  note right
+  In test_runner.py:
+  - id
+  - position
+  - action
+  - max_retries
+  end note
+
+  :Initialize attempt counter;
+
+  while (Attempts remaining?) is (yes)
+
+    if (Robot already at target?) then (yes)
+      :Skip movement;
+    else (no)
+      :Log "moving" state to telemetry.csv;
+      :Call robot.move_to(target);
+
+      if (Target reachable?) then (no)
+        :Movement fails immediately;
+        :Write failure to results.csv;
+        :Log error state to telemetry.csv;
+        break
+      else (yes)
+        :Generate interpolated path;
+        :Step through waypoints;
+        :Update robot position;
+        :Log each waypoint to telemetry.csv;
+
+        if (Transient move failure?) then (yes)
+          :Reset to start position;
+          :Write failure to results.csv;
+          :Log error state to telemetry.csv;
+
+          if (Retry allowed?) then (yes)
+            :Retry same test point;
+          else (no)
+            break
+          endif
+
+        else (no)
+          :Movement successful;
+        endif
+      endif
+    endif
+
+    :Log "testing" state to telemetry.csv;
+    :Perform test action in test_runner.py;
+
+    if (Action supported?) then (no)
+      :Test fails;
+    else (yes)
+      if (Transient sensor failure?) then (yes)
+        :Test fails;
+      else (no)
+        :Generate noisy measurement;
+        :Compare against pass bounds;
+      endif
+    endif
+
+    :Write result row to results.csv;
+    :Log completion state to telemetry.csv;
+
+    if (Test passed?) then (yes)
+      :Mark test point successful;
+      break
+    else (no)
+      if (Retry allowed?) then (yes)
+        :Log retrying state to telemetry.csv;
+      else (no)
+        :Mark test point failed;
+        break
+      endif
+    endif
+
+  endwhile
+
+endwhile
+
+:Log PLAN_END to telemetry.csv;
+:main.py prints summary;
+
+if (SAVE_REPLAY_MP4?) then (yes)
+  :run_replay("telemetry.csv", save_path="replay.mp4");
+else (no)
+  :run_replay("telemetry.csv");
+endif
+
+:replay.py loads telemetry.csv;
+:Parse telemetry into frames;
+:Build target status timeline;
+:Animate robot motion and target pass/fail states;
+:Show plot or save replay.mp4;
+
+stop
+@enduml

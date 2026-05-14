@@ -1,0 +1,123 @@
+@startuml
+skinparam backgroundColor white
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor white
+skinparam stereotypeCBorderColor black
+
+skinparam package {
+  BorderColor black
+  FontStyle bold
+  BackgroundColor white
+}
+
+skinparam class {
+  BorderColor black
+  BackgroundColor white
+  ArrowColor black
+}
+
+title Automated Robotic Arm Testing Project - High-Level Structure
+
+package "main.py" {
+  class "main" <<module>> {
+    +load_test_points()
+    +print_summary()
+    +main()
+  }
+}
+
+package "robot.py" {
+  class RobotArm {
+    -position
+    -workspace_radius
+    -move_failure_probability
+    -step_delay_s
+    -interpolation_steps
+    --
+    +__init__()
+    +is_reachable()
+    +interpolate_path()
+    +move_to()
+  }
+}
+
+package "test_runner.py" {
+  class TestRunner {
+    -robot
+    -logger
+    -telemetry_logger
+    -measurement_nominal
+    -measurement_noise
+    -pass_lower_bound
+    -pass_upper_bound
+    -test_failure_probability
+    -run_start_time
+    --
+    +__init__()
+    +run_test_plan()
+    +run_single_test_point()
+    +perform_test_action()
+    -_build_log_row()
+    -_elapsed_time_s()
+    -_log_state()
+    -_make_waypoint_callback()
+  }
+}
+
+package "logger.py" {
+  class ResultLogger {
+    {static} FIELDNAMES
+    -output_path
+    --
+    +log_result()
+    +__init__()
+    -_initialize_file()
+    
+  }
+
+  class TelemetryLogger {
+    {static} FIELDNAMES
+    -output_path
+    --
+    +log_event()
+    +__init__()
+    -_initialize_file()
+  }
+}
+
+package "replay.py" {
+  class TelemetryFrame <<dataclass>> {
+    +elapsed_time_s
+    +test_id
+    +attempt
+    +state
+    +x
+    +y
+    +target_x
+    +target_y
+    +message
+  }
+
+  class TargetStatusEvent <<dataclass>> {
+    +elapsed_time_s
+    +status
+    {static}TARGET_PENDING_COLOR = "lightgray"
+    {static}TARGET_PASS_COLOR = "green"
+    {static}TARGET_FAIL_COLOR = "red"
+    {static}ROBOT_COLOR = "blue"
+    {static}WORKSPACE_EDGE_COLOR = "black"
+    {static}PANEL_FACE_COLOR = "whitesmoke"
+    {static}ANIMATION_INTERVAL_MS = 33
+  }
+
+  class "replay" <<module>> {
+  
+    --
+    +load_telemetry()
+    +run_replay()
+  }
+}
+
+@enduml

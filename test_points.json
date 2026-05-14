@@ -1,0 +1,27 @@
+[
+  {
+    "id": "TP1",
+    "position": [2.0, 3.0],
+    "action": "probe",
+    "max_retries": 1
+  },
+  {
+    "id": "TP2",
+    "position": [6.5, 1.5],
+    "action": "probe",
+    "max_retries": 1
+  },
+  {
+    "id": "TP3",
+    "position": [8.5, 8.5],
+    "action": "probe",
+    "max_retries": 0
+  },
+  {
+    "id": "TP4",
+    "position": [4.0, 7.0],
+    "action": "probe",
+    "max_retries": 1
+  }
+]
+

@@ -1,0 +1,7 @@
+timestamp,test_id,target_x,target_y,action,attempt,move_success,test_success,overall_success,message
+2026-04-21T01:16:58,TP1,2.0,3.0,probe,1,True,False,False,Test failed: measurement=1.152 out of range
+2026-04-21T01:16:58,TP1,2.0,3.0,probe,2,True,True,True,Test passed with measurement=1.132
+2026-04-21T01:17:02,TP2,6.5,1.5,probe,1,True,False,False,Transient test failure: sensor read error.
+2026-04-21T01:17:02,TP2,6.5,1.5,probe,2,True,True,True,Test passed with measurement=1.076
+2026-04-21T01:17:02,TP3,8.5,8.5,probe,1,False,False,False,Target is outside reachable workspace.
+2026-04-21T01:17:02,TP4,4.0,7.0,probe,1,False,False,False,Target is outside reachable workspace.
